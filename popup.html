@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioFind</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Glass Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>FolioFind</h1>
+          <span class="subtitle">Universal Book, Paper &amp; File Finder</span>
+        </div>
+      </div>
+
+      <div class="lang-wrap">
+        <select id="langFilter" class="lang-select" aria-label="Language preference">
+          <option value="all">Any Language</option>
+          <option value="en">English</option>
+          <option value="tr">Turkish</option>
+          <option value="de">German</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Spotlight-style Search Bar -->
+    <form id="searchForm" class="search-bar">
+      <svg class="search-glyph" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+      </svg>
+      <input
+        id="queryInput"
+        type="text"
+        placeholder="Search books, PDFs, lecture notes, DOCX, papers, or APKs..."
+        autocomplete="off"
+        autofocus
+      />
+      <button type="submit" id="searchBtn" class="btn-primary">Search</button>
+    </form>
+
+    <!-- Apple-style Category Pills -->
+    <div class="categories" id="categoryBar" role="tablist" aria-label="File category">
+      <button type="button" class="pill active" data-cat="all">All</button>
+      <button type="button" class="pill" data-cat="pdf">Books &amp; PDF</button>
+      <button type="button" class="pill" data-cat="notes">Lecture Notes</button>
+      <button type="button" class="pill" data-cat="office">Word &amp; Slides</button>
+      <button type="button" class="pill" data-cat="academic">Academic</button>
+      <button type="button" class="pill" data-cat="apk">Safe APKs</button>
+    </div>
+
+    <!-- macOS Segmented Control -->
+    <nav class="segmented" aria-label="View mode">
+      <button type="button" class="seg-btn active" data-tab="live">
+        Live Results <span id="liveCount" class="seg-count">0</span>
+      </button>
+      <button type="button" class="seg-btn" data-tab="engines">
+        Deep Web Engines
+      </button>
+      <button type="button" class="seg-btn" data-tab="saved">
+        Library &amp; History
+      </button>
+    </nav>
+
+    <!-- PANEL 1: Live Multi-API Results -->
+    <section id="tab-live" class="panel active">
+      <div id="statusBar" class="status-bar hidden"></div>
+      <div id="liveResults" class="results-list">
+        <div class="empty-state">
+          <div class="empty-glyph">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h2>Ready for deep discovery</h2>
+          <p>
+            FolioFind queries <strong>Internet Archive</strong>, <strong>Open Library</strong>,
+            <strong>OpenAlex</strong> (250M+ papers &amp; open PDFs), <strong>GitHub</strong>, and
+            <strong>F-Droid</strong> in parallel — plus launches precision scans across Google, Yandex,
+            Open Directories, and university archives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Deep Web Search Engines -->
+    <section id="tab-engines" class="panel">
+      <div class="engines-bar">
+        <span class="engines-hint">Tailored queries for the active category</span>
+        <button type="button" id="openAllEnginesBtn" class="btn-anthracite">
+          Open Selected
+        </button>
+      </div>
+      <div id="enginesGrid" class="engines-grid"></div>
+      <div class="footnote">
+        Tip: Highlight any title on a webpage and right-click <strong>Search with FolioFind</strong>.
+      </div>
+    </section>
+
+    <!-- PANEL 3: Saved Library & Recent History -->
+    <section id="tab-saved" class="panel">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>Saved Items</h3>
+          <button type="button" id="clearSavedBtn" class="btn-text">Clear</button>
+        </div>
+        <div id="savedList" class="mini-list"></div>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h3>Recent Searches</h3>
+          <button type="button" id="clearHistoryBtn" class="btn-text">Clear</button>
+        </div>
+        <div id="historyList" class="history-chips"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
