@@ -1,6 +1,6 @@
 # FolioFind — Universal Book, Paper & File Finder
 
-**FolioFind** is a lightweight, Manifest V3 Chrome extension designed with an Apple-inspired light & anthracite interface. It combines **parallel live multi-API search** with **precision deep-web search engines** to help students, researchers, and everyday users discover open-access books, PDFs, university lecture notes, Office documents, scholarly papers, and verified open-source APKs.
+**FolioFind** is a lightweight, Manifest V3 Chrome extension. It combines **parallel live multi-API search** with **precision deep-web search engines** to help students, researchers, and everyday users discover open-access books, PDFs, university lecture notes, Office documents, scholarly papers, and verified open-source APKs.
 
 ![FolioFind UI Preview](assets/preview.png)
 
